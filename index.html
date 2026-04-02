@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ DEVA'S GLORIOUS MORNING</title>
+    <!-- 아이온 느낌의 장엄한 판타지 폰트 (Cinzel & Gowun Batang) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables - Default (Light Mode / 천계의 빛) */
+        :root {
+            --bg-color: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --accent-primary: #0ea5e9; /* 천계의 푸른빛 */
+            --accent-secondary: #eab308; /* 황금빛 */
+            --glow: 0 10px 25px -5px rgba(14, 165, 233, 0.2);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --header-bg: linear-gradient(135deg, #ffffff, #f0f9ff);
+        }
+
+        /* Dark Mode (야간 모드 / 심연의 그림자) */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-primary: #8b5cf6; /* 심연의 보랏빛 */
+            --accent-secondary: #f43f5e; /* 붉은빛 */
+            --glow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --header-bg: linear-gradient(135deg, #1e293b, #0f172a);
+        }
+
+        body {
+            /* 폰트 적용: 아이온 느낌의 명조 및 세리프 결합 */
+            font-family: 'Gowun Batang', 'Cinzel', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, .status-bar, .quote {
+            font-family: 'Cinzel', 'Gowun Batang', serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 28px;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--header-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-secondary);
+            border-radius: 20px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: var(--glow);
+            transition: all 0.4s ease;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.8rem; /* 판타지 느낌을 위해 폰트 조금 확대 */
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .quote {
+            margin-top: 10px;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .status-bar {
+            margin-top: 20px;
+            display: inline-flex;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            box-shadow: var(--card-shadow);
+        }
+        .status-bar span { color: var(--accent-secondary); margin: 0 8px; }
+
+        /* CARDS */
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+
+        .card h2 {
+            margin: 0 0 20px 0;
+            font-size: 1.5rem;
+            display: flex; align-items: center; gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .subtitle { font-size: 0.95rem; color: var(--text-muted); margin-top: -10px; margin-bottom: 20px; }
+
+        /* MODE SELECTOR */
+        .mode-toggle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px; margin-bottom: 10px;
+        }
+
+        .mode-btn {
+            font-family: 'Gowun Batang', 'Cinzel', serif;
+            padding: 15px 20px;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mode-btn.active {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: rgba(14, 165, 233, 0.05);
+            box-shadow: inset 0 0 0 1px var(--accent-primary);
+        }
+        
+        body.dark-mode .mode-btn.active {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .mode-btn span.status { font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; font-family: 'Cinzel', serif; }
+
+        /* TECH ARCHIVE */
+        .tech-box {
+            margin-bottom: 30px;
+        }
+        .tech-box:last-child { margin-bottom: 0; }
+
+        .tech-box h3 { margin: 0 0 12px 0; font-size: 1.3rem; color: var(--accent-primary); }
+        .tech-quote { border-left: 3px solid var(--accent-secondary); padding-left: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 15px; }
+        
+        .car-image {
+            width: 100%; height: 200px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: var(--text-muted);
+            overflow: hidden;
+            position: relative;
+        }
+        .car-img-bg-m3 {
+            position: absolute; width: 100%; height: 100%; opacity: 0.6;
+            background-image: url('https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover; background-position: center; transition: opacity 0.3s;
+        }
+        .car-img-bg-my {
+            position: absolute; width: 100%; height: 100%; opacity: 0.6;
+            background-image: url('https://images.unsplash.com/photo-1618055660851-eb136d734eac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover; background-position: center; transition: opacity 0.3s;
+        }
+        body.dark-mode .car-img-bg-m3, body.dark-mode .car-img-bg-my { opacity: 0.8; }
+        .car-image i { position: relative; z-index: 2; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        .tech-list { list-style: none; padding: 0; margin: 0; font-size: 1.05rem; }
+        .tech-list li { margin-bottom: 8px; }
+        .tech-list li strong { color: var(--text-main); }
+        .price-tag { display: inline-block; font-family: 'Cinzel', serif; background: var(--bg-color); border: 1px solid var(--border-color); padding: 2px 8px; border-radius: 4px; font-weight: 800; color: var(--accent-primary); }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); font-size: 1.05rem; }
+        th { background: var(--bg-color); color: var(--text-muted); font-weight: 700; text-transform: uppercase; font-size: 0.95rem; font-family: 'Cinzel', 'Gowun Batang', serif; }
+        tr:last-child td { border-bottom: none; }
+        .table-highlight { color: var(--accent-primary); font-weight: 700; }
+        .table-holiday { color: var(--accent-secondary); font-weight: 700; }
+
+        /* LISTS (EHTER FLOW / QUESTS) */
+        ul.icon-list { list-style: none; padding: 0; margin: 0; }
+        ul.icon-list li {
+            padding: 14px 16px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 12px;
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+        ul.icon-list li:hover { border-color: var(--accent-primary); }
+        .value-box { font-family: 'Cinzel', monospace; font-weight: 800; color: var(--accent-primary); font-size: 1.2rem; }
+
+        /* CHECKBOX */
+        input[type="checkbox"] {
+            appearance: none; width: 22px; height: 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px; cursor: pointer; position: relative;
+            background: var(--bg-secondary);
+            transition: all 0.2s; flex-shrink: 0;
+        }
+        input[type="checkbox"]:checked {
+            background: var(--accent-primary); border-color: var(--accent-primary);
+        }
+        input[type="checkbox"]:checked::after {
+            content: '✓'; position: absolute; color: white;
+            font-size: 14px; font-weight: 900;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏛️ DEVA'S GLORIOUS MORNING</h1>
+        <div class="quote">"오드의 가호가 당신의 오늘을 비추길 소망합니다."</div>
+        <div class="status-bar">
+            STATUS: DIVINE ASCENSION <span>|</span> LUMINOSITY: MAX
+        </div>
+    </div>
+
+    <!-- MODE SELECTOR -->
+    <div class="card">
+        <h2>🌓 MODE SELECTOR (운명의 선택)</h2>
+        <p class="subtitle">대시보드의 분위기를 즉시 전환하세요.</p>
+        <div class="mode-toggle-grid">
+            <button class="mode-btn active" id="btn-light" onclick="setMode('light')">
+                ☀️ 주간 모드 (천계의 빛)
+                <span class="status">✨ ACTIVE ✨</span>
+            </button>
+            <button class="mode-btn" id="btn-dark" onclick="setMode('dark')">
+                🌙 야간 모드 (심연의 그림자)
+                <span class="status">🌑 STANDBY</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TECH ARCHIVE -->
+    <div class="card">
+        <h2>⚡ TECH ARCHIVE: TESLA EV PREVIEW</h2>
+        <p class="subtitle">미래를 달리는 천상의 탈것, 테슬라의 주력 라인업입니다.</p>
+        
+        <div class="tech-box">
+            <h3>🚗 [MODEL 3] THE HIGHLAND REFINE</h3>
+            <div class="car-image">
+                <div class="car-img-bg-m3"></div>
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="tech-quote">"빛의 속도로 전장을 누비는 검성의 예리함"</div>
+            <ul class="tech-list">
+                <li><strong>특징:</strong> 공기역학적 디자인(0.219 Cd), 엠비언트 라이트, 정숙성 극대화.</li>
+                <li><strong>트림별:</strong> RWD <span class="price-tag">4,199만</span> | Long Range <span class="price-tag">5,299만</span> | Perf <span class="price-tag">5,999만</span></li>
+            </ul>
+        </div>
+
+        <div class="tech-box">
+            <h3>🚙 [MODEL Y] THE JUNIPER VISION</h3>
+            <div class="car-image">
+                <div class="car-img-bg-my"></div>
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="tech-quote">"모든 공격을 막아내는 수호성의 든든한 공간"</div>
+            <ul class="tech-list">
+                <li><strong>특징:</strong> 2,100리터 이상의 적재 공간, 헤파 필터 탑재, 패밀리 최적화.</li>
+                <li><strong>트림별:</strong> RWD <span class="price-tag">4,999만</span> | Long Range <span class="price-tag">5,999만</span> | Perf <span class="price-tag">6,256만</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="card" style="border-top: 4px solid var(--accent-secondary);">
+        <h2>📅 2026 HOLIDAY CALENDAR (REST OF THE BRAVE)</h2>
+        <p class="subtitle">데바에게 허락된 신성한 휴식의 기록입니다.</p>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">월</th>
+                        <th width="20%">일자</th>
+                        <th width="25%">명칭</th>
+                        <th width="40%">비고</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>05월</strong></td>
+                        <td>01, 04, 05</td>
+                        <td class="table-holiday">황금 연휴</td>
+                        <td><strong>4일간의 성역</strong> (근로자/부처님/어린이날) 🕊️</td>
+                    </tr>
+                    <tr>
+                        <td><strong>07월</strong></td>
+                        <td>17(금)</td>
+                        <td class="table-highlight">제헌절</td>
+                        <td><strong>축복의 금요일</strong> (3일 연휴)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>09월</strong></td>
+                        <td>24~27</td>
+                        <td class="table-holiday">추석 연휴</td>
+                        <td><strong>수확의 계절</strong> (4일 장기 연차 가능)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ETHER FLOW -->
+    <div class="card">
+        <h2>📈 ETHER FLOW (REAL-TIME STATUS)</h2>
+        <ul class="icon-list">
+            <li>
+                <strong>날씨:</strong> 🌤️ <strong>안산</strong> 지역 대체로 맑음 (<span class="value-box">19°C</span> / 11°C)
+            </li>
+            <li>
+                <strong>환율:</strong> 💵 USD/KRW <span class="value-box">1,535.07원</span> (▲)
+            </li>
+            <li>
+                <strong>코스피:</strong> 📈 KOSPI <span class="value-box" style="color:var(--text-muted);">5,093.14</span> (▼)
+            </li>
+        </ul>
+    </div>
+
+    <!-- DAILY QUESTS -->
+    <div class="card">
+        <h2>⚔️ DAILY QUESTS (오늘의 과업)</h2>
+        <ul class="icon-list" style="border-left: 3px solid var(--accent-primary); border-radius: 0 10px 10px 0;">
+            <li><input type="checkbox"> 🕊️ <strong>천족의 전언 확인</strong> (사내 메일 및 메신저 체크)</li>
+            <li><input type="checkbox"> 🍵 <strong>생명의 가루 섭취</strong> (비타민 및 모닝 티타임)</li>
+            <li><input type="checkbox"> 🛡️ <strong>방어 전술 수립</strong> (오늘의 핵심 업무 리스트 작성)</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function setMode(mode) {
+        const btnLight = document.getElementById('btn-light');
+        const btnDark = document.getElementById('btn-dark');
+        
+        if (mode === 'dark') {
+            document.body.classList.add('dark-mode');
+            
+            btnDark.classList.add('active');
+            btnDark.querySelector('.status').innerText = '✨ ACTIVE ✨';
+            
+            btnLight.classList.remove('active');
+            btnLight.querySelector('.status').innerText = '🌑 STANDBY';
+        } else {
+            document.body.classList.remove('dark-mode');
+            
+            btnLight.classList.add('active');
+            btnLight.querySelector('.status').innerText = '✨ ACTIVE ✨';
+            
+            btnDark.classList.remove('active');
+            btnDark.querySelector('.status').innerText = '🌑 STANDBY';
+        }
+    }
+</script>
+
+</body>
+</html>
